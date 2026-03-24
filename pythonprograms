@@ -1,0 +1,687 @@
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.next=None
+class linkedlist:
+    def __init__(self):
+        self.head=None
+    def insert_begin(self,data):
+        new_node=Node(data)
+        new_node.next=self.head
+        self.head=new_node
+        print("node inserted at beginning")
+
+    def insert_end(self,data):
+        new_node=Node(data)
+        if self.head is None:
+            self.head=new_node
+            print("none inserted as first node")
+            return
+        temp=self.head
+        while temp.next:
+            temp=temp.next
+        temp.next=new_node
+        print("node inserted at end")
+    def delete(self,key):
+        temp =self.head
+        if temp and temp.data==key:
+            self.head=temp.next
+            temp=None
+            print("none deleted")
+            return
+        prev=None
+        while temp and temp.data!=key:
+            prev=temp
+            temp=temp.next
+        if temp is None:
+            print("value not found")
+            return
+        prev.next=temp.next
+        temp=None
+        print("node deleted")
+    def search(self,key):
+        temp=self.head
+        while temp:
+            if temp.data==key:
+                print("element found")
+                return
+            temp=temp.next
+            print("elements not found")
+    def display(self):
+        temp=self.head
+        if temp is None:
+            print("list is empty")
+        while temp:
+            print(temp.data,end="->")
+            temp=temp.next
+        print("None")
+l1=linkedlist()
+while True:
+    print("\n-----LINKED LIST MENU-----")
+    print("1.insert at beginning")
+    print("2.insert at end")
+    print("3.delete node")
+    print("4.search element")
+    print("5.display list")
+    print("6.exit")
+    choice=int(input("enter your choice:"))
+    if choice==1:
+        value=int(input("enter value:"))
+        l1.insert_begin(value)
+    elif choice==2:
+        value=int(input("enter value:"))
+        l1.insert_end(value)
+    elif choice ==3:
+        value=int(input("enter value to delete:"))
+        l1.delete(value)
+    elif choice ==4:
+        value=int(input("enter value to search:"))
+        l1.search(value)
+    elif choice ==5:
+        l1.display()
+    elif choice ==6:
+        print("program ended")
+
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.prev=None
+        self.next=None
+class Doublylinkedlist:
+    def __init__(self):
+        self.head=None
+    def insert_begin(self,data):
+        new_node=Node(data)
+        if self.head is not None:
+            self.head.prev=new_node
+            new_node.next=self.head
+        self.head=new_node
+        print("node inserted at beginning")
+    def insert_end(self,data):
+         new_node=Node(         if self.head is None:
+             self.head=new_node
+             return
+         temp=self.head
+         while temp.next is not None:
+             temp=temp.next
+         temp.next=new_node
+         new_node.prev=temp
+         print("node inserted at end")
+    def delete_begin(self):
+         if self.head is None:
+             print("list is empty")
+         temp=self.head
+         self.head=temp.next
+         if self.head is not None:
+             self.head.prev=None
+         print("delete from beginning")
+    def delete_end(self):
+         if self.head is None:
+             print("list is empty")
+             return
+         temp=self.head
+         if temp.next is None:
+             self.head=None
+             print("delete last node")
+             return
+         while temp.next is not None:
+             temp=temp.next
+         temp.prev.next=None
+         print("delete from end")
+    def display_forward(self):
+        if self.head is None:
+            print("list is empty")
+            return
+        temp=self.head
+        print("forward traversal:")
+        while temp is not None:
+            print(temp.data,end="<->")
+            temp=temp.next
+        print("None")
+    def display_backward(self):
+        if self.head is None:
+            print("list is empty")
+            return
+        temp=self.head
+        while temp.next is not None:
+            temp=temp.next
+        print("backward traversal:")
+        while temp is not None:
+            print(temp.data,end="<->")
+            temp=temp.prev
+        print("none")
+dll=Doublylinkedlist()
+while True:
+    print("\n-----Doubly LINKED LIST MENU-----")
+    print("1.insert at beginning")
+    print("2.insert at end")
+    print("3.delete from beginning")
+    print("4.delete from end")
+    print("5.display forward")
+    print("6.display backward")
+    print("7.exit")
+    choice=int(input("enter your choice:"))
+    if choice==1:
+        value=int(input("enter value:"))
+        dll.insert_begin(value)
+    elif choice==2:
+        value=int(input("enter value:"))
+        dll.insert_end(value)
+    elif choice ==3:
+        
+        dll.delete_begin(value)
+    elif choice ==4:
+        
+        dll.delete_end(value)
+    
+    elif choice ==5:
+        dll.display_forward()
+    
+    elif choice ==6:
+        dll.display_backward()
+    elif choice ==7:
+        print("program ended")
+        break
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.next=None
+
+class CSLL:
+    def __init__(self):
+        self.head=None
+
+    def insert_begin(self,data):
+
+        new_node=Node(data)
+
+        if self.head is None:
+            self.head=new_node
+            new_node.next=self.head
+            return
+        temp=self.head
+
+        while temp.next!=self.head:
+            temp=temp.next
+
+        temp.next=new_node
+        new_node.next=self.head
+        self.head=new_node
+    def insert_end(self,data):
+        new_node=Node(data)
+
+        if self.head is None:
+            self.head=new_node
+            new_node.next=self.head
+            return
+
+        temp=self.head
+
+        while temp.next!=self.head:
+            temp=temp.next
+
+        temp.next=new_node
+        new_node.next=self.head
+
+    def display(self):
+        if self.head is None:
+            print("list is empty")
+            return
+        temp=self.head
+
+        while True:
+            print(temp.data,end="->")
+            temp=temp.next
+            if temp==self.head:
+                break
+        print("(back to head)")
+
+    def delete(self,key):
+
+        if self.head is None:
+            print("list empty")
+            return
+        temp=self.head
+
+        if temp.data==key:
+
+            while temp.next!=self.head:
+                temp=temp.next
+
+            if temp == self.head:
+                self.head=None
+                return
+            temp.next=self.head.next
+            self.head=self.head.next
+            return
+        prev=self.head
+        temp=self.head.next
+
+        while temp !=self.head:
+
+            if temp.data==key:
+                prev.next=temp.next
+                return
+            prev=temp
+            temp=temp.next
+        print("value not found")
+
+
+    
+csll=CSLL()
+
+while True:
+    
+    print("\n1.insert at beginning")
+    print("2.insert at end")
+    print("3.display")
+    print("4.delete")
+    print("5.exit")
+
+    choice=int(input("enter your choice:"))
+    if choice==1:
+        value=int(input("enter value:"))
+        csll.insert_begin(value)
+    elif choice==2:
+        value=int(input("enter value:"))
+        csll.insert_end(value)
+    elif choice ==3:
+        csll.display()
+    elif choice ==4:
+        value=int(input("enter value to delete:"))
+        csll.delete(value)
+    elif choice ==5:
+        print("program ended")
+    
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.prev=None
+        self.next=None
+
+class DLL:
+    def __init__(self):
+        self.head=None
+
+    def insert_begin(self,data):
+        new_node=Node(data)
+
+        if self.head is None:
+            new_node.next=new_node
+            new_node.prev=new_node
+            self.head=new_node
+            return
+        last=self.head.prev
+
+        new_node.next=self.head
+        new_node.prev=last
+        last.next=new_node
+        self.head.prev=new_node
+
+        self.head=new_node
+
+    def insert_end(self,data):
+        new_node=Node(data)
+
+        if self.head is None:
+            new_node.next=new_node
+            new_node.prev=new_node
+            self.head=new_node
+            return
+
+        last=self.head.prev
+
+        
+        last.next=new_node
+        new_node.prev=last
+        new_node.next=self.head
+        self.head.prev=new_node
+ 
+
+    def delete_begin(self):
+        if self.head is None:
+            print("list is empty")
+            return
+
+        if self.head.next==self.head:
+            self.head=None
+            return
+        last=self.head.prev
+        self.head=self.head.next
+        
+        self.head.prev=last
+        last.next=self.head
+
+    def delete_end(self):
+        if self.head is None:
+            print("list is empty")
+            return
+
+        if self.head.next==self.head:
+            self.head=None
+            return
+        last=self.head.prev
+        second_last=last.prev
+
+        second_last.next=self.head
+        self.head.prev=second_last
+
+
+
+
+
+    def display(self):
+        if self.head is None:
+            print("list is empty")
+            return
+        temp=self.head
+
+        while True:
+            print(temp.data,end="<->")
+            temp=temp.next
+            if temp==self.head:
+                break
+        print()
+
+    def search(self,key):
+        if self.head is None:
+            print("list is empty")
+            return
+        temp=self.head
+        pos=1
+
+        while True:
+            if temp.data==key:
+                print("element found at position:",pos)
+                return
+            temp=temp.next
+            pos+=1
+
+            if temp==self.head:
+                break
+
+        print("element not found")
+
+dll=DLL()
+
+while True:
+    
+    print("\n1.insert at beginning")
+    print("2.insert at end")
+    print("3.delete being")
+    print("4.delete end")
+    print("5.display")
+    print("6.search")
+    print("7.exit")
+
+    choice=int(input("enter your choice:"))
+    if choice==1:
+        value=int(input("enter value:"))
+        dll.insert_begin(value)
+    elif choice==2:
+        value=int(input("enter value:"))
+        dll.insert_end(value)
+    
+    elif choice ==3:
+        value=int(input("enter value to delete:"))
+        dll.delete_being(value)
+    elif choice ==4:
+        value=int(input("enter value to delete:"))
+        dll.delete_end(value)
+    elif choice ==5:
+        dll.display()
+    elif choice ==6:
+        value=int(input("enter value to search:"))
+        dll.search(value)
+    
+        
+    elif choice ==7:
+        print("program ended")
+        
+l=[1,2,3,4,5,6]
+r=int(input("enter rowsite"))
+c=int(input("enter colsite"))
+
+for i in range(0,r,1):
+    l[i]=[]
+    for i in range(0,c,1):
+        ele=int(input("element"))
+        l[i].append(element)
+for i in range(0,r,1):
+    print(l[i])
+class Stack:
+    def __init_(self):
+        self.stack=[]
+    def push(self):
+        x=int(input("enter element to push"))
+        self.stack.append(x)
+        print(x,"pushed into stack")
+    def pop(self):
+        if len(self.stack)==0:
+            print("stack is empty")
+        else:
+            re_ele=self.stack.pop()
+            print(re_ele,"popped from stack")
+    def peek(self):
+        if len(self.stack)==0:
+            print("stack is empty")
+        else:
+            print("top element is :",self.stack[-1])
+    def display(self):
+        if len(self.stack)==0:
+            print("stack is empty")
+        else:
+            print("stack elements(top to bottom):")
+            for i in range(len(self.stack)-1,-1,-1):
+                print(self.stack[i])
+    def length(self):
+        print("number of elements in stack:",len(self.stack))
+s=Stack()
+while True:
+    print("\n---stack operations---")
+    print("1.push")
+    print("2.pop")
+    print("3.peek")
+    print("4.display")
+    print("5.length")
+    print("6.exit")
+
+    choice=int(input("enter your choice:"))
+    if choice==1:
+        s.push()
+    elif choice==2:
+        s.pop()
+    elif choice ==3:
+        s.peek()
+    elif choice ==4:
+        s.display()
+    elif choice ==5:
+        s.length()
+    elif choice ==6:
+        print("program ended")
+        break
+    else:
+        print("invalid choice")
+class Que:
+    def __init_(self):
+        self.queue=[]
+    def enqueue(self):
+        x=int(input("enter element to enqueue:"))
+        self.queue.append(x)
+        print(x,"insert into queue")
+
+    def dequeue(self):
+        if len(queue)==0:
+            print("queue is empty")
+        else:
+            remove_element=self.queue.pop(0)
+            print(removed_element,"remove from queue")
+    def front(self):
+        if len(queue)==0:
+            print("queue is empty")
+        else:
+            print("front element is:",self.queue[0])
+    def display(self):
+        if len(self.queue)==0:
+            print("queue is empty")
+        else:
+            print("queue element (front to rear):")
+            for i in self.queue:
+                print(i)
+    def length(self):
+        print("number of elements in queue:",len(self.queue))
+t=Que()
+while True:
+    print("\n---queue menu---")
+    print("1.enqueue")
+    print("2.dequeue")
+    print("3.front")
+    print("4.display")
+    print("5.length")
+    print("6.exit")
+
+    choice=int(input("enter your choice:"))
+
+    if choice==1:
+        t.enqueue()
+    elif choice==2:
+        t.dequeue()
+    elif choice==3:
+        t.front()
+    elif choice==4:
+        t.display()
+    elif choice==5:
+        t.length()
+    elif choice==6:
+        print("program ended")
+        break
+    else:
+        print("invalid choice")
+
+def bubble_sort(arr):
+    print("bubble sort working steps:")
+    n=len(arr)
+    for i in range(n):
+          
+          for j in range(0,n-i-1):
+              if arr[j]>arr[j+1]:
+                  arr[j],arr[j+1]=arr[j+1],arr[j]
+                  print("current list:",arr)
+          return arr
+num=list(map(int,input("enter element").split()))
+print("\nbubble sort result:",bubble_sort(nums[:]))'''         
+
+
+'''def quick_sort(arr):
+    if len(arr)<=1:
+        return arr
+    pivot=arr[0]
+    left=[x for x in arr if x < pivot]
+    middle=[x for x in arr if x ==pivot]
+    right=[x for x in arr if x > pivot]
+    print(f"Pivot:{pivot}, Left:{left}, Middle:{middle}, Right:{right}")
+    return quick_sort(left) + middle + quick_sort(right)
+nums=list(map(int,input("enter elements").split()))
+print("\nQuick Sort Result:", quick_sort(nums[:]))
+          
+
+def merge_sort(arr):
+    if len(arr) > 1:
+        mid=len(arr)//2
+        left=arr[:mid]
+        right=arr[mid:]
+        merge_sort(left)
+        merge_sort(right)
+        i = j = k = 0
+        while i < len(left) and j < len(right):
+            if left[i] < right[j]:
+                arr[k] = left[i]
+                i += 1
+            else:
+                arr[k]=right[j]
+                 j += 1
+            k += 1
+        while i < len(left):
+            arr[k] = left[i]
+            i += 1
+            k += 1
+        while j < len(right):
+            arr[k] = right[j]
+            j += 1
+            k += 1
+        return arr
+nums = list(map(int,input("enter elements").split()))
+print("\nMerge Sort Result:", merge_sort(nums[:]))
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+        
+
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+        
+        
+    
+    
+
+
+
+              
+
+
+
+
+
